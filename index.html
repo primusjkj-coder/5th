@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리머스 5주년 감사 이벤트</title>
+<meta name="description" content="프리머스 법률사무소 5주년 감사 이벤트 응모 페이지입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="프리머스 5주년 감사 이벤트">
+<meta property="og:description" content="믿고 맡겨 주신 의뢰인 여러분께 감사의 마음을 담아 선물을 준비했습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root {
+  /* 레이아웃: 휴대전화 한 화면에 한 가지씩. 본문은 480px 한 줄 기둥, 버튼은 화면 아래에 고정. 밝은 화면 하나로만 만든다. */
+  --bg: #FFFFFF;
+  --outer: #E9ECEF;
+  --surface: #F2F4F6;
+  --line: #E5E8EB;
+  --ink: #191F28;
+  --ink-sub: #4E5968;
+  --ink-weak: #8B95A1;
+  --brand: #12284D;
+  --brand-press: #0B1B36;
+  --brand-off: #C3CAD6;
+  --gold: #CFA352;
+  --gold-ink: #86621B;
+  --gold-soft: #FBF3E2;
+  --danger: #D92D3A;
+  --font-display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--outer);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid rgba(18, 40, 77, .35); outline-offset: 2px; }
+
+.app {
+  position: relative;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 위쪽 줄 */
+.top { flex: none; height: 56px; display: flex; align-items: center; padding: 0 12px; }
+.top-logo { height: 34px; width: auto; margin-left: 12px; display: block; }
+.back {
+  width: 44px; height: 44px; border: 0; background: transparent; border-radius: 12px;
+  display: none; align-items: center; justify-content: center;
+}
+.back:active { background: var(--surface); }
+.app[data-step="name"] .back, .app[data-step="phone"] .back { display: flex; }
+.app[data-step="name"] .top-logo, .app[data-step="phone"] .top-logo, .app[data-step="done"] .top-logo { display: none; }
+
+.progress { flex: none; height: 3px; margin: 0 24px; background: var(--line); border-radius: 2px; overflow: hidden; visibility: hidden; }
+.progress i { display: block; height: 100%; width: 50%; background: var(--brand); border-radius: 2px; transition: width .25s ease; }
+.app[data-step="name"] .progress, .app[data-step="phone"] .progress { visibility: visible; }
+.app[data-step="phone"] .progress i { width: 100%; }
+
+/* 화면 */
+.views { flex: 1; min-height: 0; position: relative; }
+.view { position: absolute; inset: 0; overflow-y: auto; padding: 12px 24px 32px; display: none; }
+.view.is-active { display: block; }
+.view.is-active.is-entering { animation: view-in .24s ease both; }
+@keyframes view-in { from { opacity: .0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* 첫 화면 */
+.demo {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  background: var(--surface); color: var(--ink-sub); font-size: 13px; font-weight: 500;
+}
+.eyebrow {
+  display: inline-block; margin-top: 20px; padding: 5px 10px; border-radius: 8px;
+  background: var(--gold-soft); color: var(--gold-ink); font-size: 13px; font-weight: 700;
+}
+h1 {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 28px; line-height: 1.36; font-weight: 700; letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lead { margin-top: 12px; color: var(--ink-sub); font-size: 16px; line-height: 1.6; }
+
+.hero {
+  margin-top: 28px; padding: 28px 28px 24px; border-radius: 24px; background: var(--surface);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  position: relative; overflow: hidden;
+}
+.hero-num { display: flex; align-items: baseline; gap: 6px; color: var(--brand); font-family: var(--font-display); }
+.hero-num b { font-size: 112px; line-height: .86; font-weight: 800; letter-spacing: -0.04em; }
+.hero-num span { font-size: 22px; font-weight: 700; }
+.hero svg { width: 124px; height: 124px; flex: none; }
+.hero .dot { position: absolute; border-radius: 3px; }
+
+.block { margin-top: 40px; }
+.block-head { display: flex; align-items: center; gap: 8px; }
+h2 { font-family: var(--font-display); font-size: 20px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+.ex { padding: 2px 8px; border-radius: 6px; background: var(--surface); color: var(--ink-weak); font-size: 12px; font-weight: 600; }
+
+.prizes { margin-top: 8px; display: flex; flex-direction: column; }
+.prize { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+.prize-rank {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--brand); font-size: 14px; font-weight: 700;
+}
+.prize-name { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; }
+.prize-count { flex: none; color: var(--ink-weak); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.facts { margin-top: 16px; display: grid; grid-template-columns: 84px 1fr; row-gap: 14px; column-gap: 12px; font-size: 15px; }
+.facts dt { color: var(--ink-weak); }
+.facts dd { color: var(--ink); font-weight: 600; }
+.facts dd small { display: block; font-size: 14px; font-weight: 400; color: var(--ink-sub); }
+
+.notes { margin-top: 32px; border-top: 1px solid var(--line); }
+.notes summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 0; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none;
+}
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary svg { flex: none; transition: transform .2s ease; }
+.notes[open] summary svg { transform: rotate(180deg); }
+.notes ul { padding-bottom: 8px; display: flex; flex-direction: column; gap: 10px; }
+.notes li { position: relative; padding-left: 14px; color: var(--ink-sub); font-size: 14px; line-height: 1.6; }
+.notes li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-weak); }
+
+.sign { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-weak); font-size: 13px; }
+
+/* 입력 화면 */
+.q { margin-top: 16px; font-size: 24px; line-height: 1.4; }
+.q-sub { margin-top: 8px; color: var(--ink-sub); font-size: 15px; }
+.field { display: block; margin-top: 36px; }
+.field-label { display: block; margin-bottom: 4px; color: var(--ink-weak); font-size: 13px; font-weight: 500; }
+.field input {
+  width: 100%; padding: 8px 0 10px; border: 0; border-bottom: 2px solid var(--line); border-radius: 0;
+  background: transparent; color: var(--ink); caret-color: var(--brand);
+  font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 600;
+  outline: 0; transition: border-color .15s ease;
+}
+.field input::placeholder { color: #C4CAD4; font-weight: 500; }
+.field input:focus { border-bottom-color: var(--brand); }
+.field.is-bad input { border-bottom-color: var(--danger); }
+.err { min-height: 22px; margin-top: 10px; color: var(--danger); font-size: 14px; }
+
+/* 완료 화면 */
+.done { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 40px; }
+.done-mark { width: 84px; height: 84px; }
+.done-mark circle { fill: var(--brand); }
+.done-mark path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 48; stroke-dashoffset: 0; }
+.view.is-entering .done-mark path { animation: draw .45s .15s ease both; }
+@keyframes draw { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+.done h2 { margin-top: 24px; font-size: 24px; }
+.done p { margin-top: 12px; color: var(--ink-sub); font-size: 16px; line-height: 1.6; max-width: 300px; }
+.done .thanks { margin-top: 20px; color: var(--ink-weak); font-size: 14px; }
+#confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+/* 아래 버튼 */
+.cta-bar { flex: none; padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
+.btn {
+  display: block; width: 100%; height: 56px; border: 0; border-radius: 16px;
+  background: var(--brand); color: #fff; font-size: 17px; font-weight: 600;
+  transition: background-color .15s ease, transform .1s ease;
+}
+.btn:active:not(:disabled) { background: var(--brand-press); transform: scale(.985); }
+.btn:disabled { background: var(--brand-off); cursor: default; }
+
+/* 동의 시트 */
+.sheet-wrap { position: absolute; inset: 0; z-index: 20; display: none; }
+.sheet-wrap.is-open { display: block; }
+.sheet-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); animation: dim-in .2s ease both; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg); border-radius: 24px 24px 0 0;
+  animation: sheet-in .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes dim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-in { from { transform: translateY(40%); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-grip { width: 40px; height: 4px; margin: 0 auto 20px; border-radius: 2px; background: #D9DEE5; }
+.sheet h2 { padding: 0 4px; font-size: 20px; }
+.agree-row { margin-top: 16px; display: flex; align-items: center; gap: 8px; }
+.agree { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 4px; position: relative; cursor: pointer; }
+.agree input { position: absolute; left: 4px; top: 50%; width: 28px; height: 28px; margin: -14px 0 0; opacity: 0; cursor: pointer; }
+.agree-box {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; background: #D5DAE1;
+  display: flex; align-items: center; justify-content: center; transition: background-color .15s ease;
+}
+.agree input:checked + .agree-box { background: var(--brand); }
+.agree input:focus-visible + .agree-box { outline: 3px solid rgba(18, 40, 77, .35); outline-offset: 2px; }
+.agree-text { font-size: 16px; font-weight: 600; }
+.agree-text em { font-style: normal; color: var(--gold-ink); font-size: 13px; font-weight: 700; margin-right: 6px; }
+.more { flex: none; padding: 10px 8px; border: 0; background: transparent; color: var(--ink-weak); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; border-radius: 8px; }
+.terms { margin: 4px 0 0; padding: 16px; border-radius: 16px; background: var(--surface); display: none; grid-template-columns: 72px 1fr; row-gap: 10px; column-gap: 12px; font-size: 14px; line-height: 1.55; }
+.terms.is-open { display: grid; }
+.terms dt { color: var(--ink-weak); }
+.terms dd { color: var(--ink-sub); }
+.terms .wide { grid-column: 1 / -1; color: var(--ink-sub); }
+.sheet .err { padding: 0 4px; }
+.sheet .btn { margin-top: 4px; }
+
+@media (min-width: 520px) {
+  .app { box-shadow: 0 0 0 1px rgba(0, 0, 0, .04), 0 12px 40px rgba(18, 40, 77, .08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-step="intro">
+
+  <header class="top">
+    <button type="button" class="back" id="back" aria-label="이전 화면으로">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img class="top-logo" src="logo.png" alt="프리머스 법률사무소" width="525" height="212">
+  </header>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <main class="views">
+
+    <!-- 첫 화면 -->
+    <section class="view is-active" id="view-intro" aria-labelledby="intro-title">
+      <div><p class="eyebrow">5주년 감사 이벤트</p></div>
+      <h1 id="intro-title">덕분에 프리머스가<br>다섯 살이 되었습니다</h1>
+      <p class="lead">믿고 맡겨 주신 의뢰인 여러분께 감사의 마음을 담아 작은 선물을 준비했습니다.</p>
+
+      <div class="hero" aria-hidden="true">
+        <i class="dot" style="left:46%;top:18px;width:8px;height:8px;background:#CFA352;transform:rotate(18deg)"></i>
+        <i class="dot" style="left:38%;top:64px;width:6px;height:6px;background:#AFC0DD;border-radius:50%"></i>
+        <i class="dot" style="right:20px;top:14px;width:7px;height:7px;background:#AFC0DD;transform:rotate(30deg)"></i>
+        <i class="dot" style="left:54%;top:104px;width:6px;height:10px;background:#D7BA6E;transform:rotate(-24deg)"></i>
+        <div class="hero-num"><b>5</b><span>주년</span></div>
+        <svg viewBox="0 0 124 124">
+          <rect x="24" y="56" width="76" height="54" rx="10" fill="#12284D"/>
+          <rect x="16" y="38" width="92" height="24" rx="9" fill="#1E3C70"/>
+          <rect x="54" y="38" width="16" height="72" fill="#CFA352"/>
+          <path d="M62 38C48 12 24 18 32 32c4 7 18 7 30 6z" fill="#CFA352"/>
+          <path d="M62 38c14-26 38-20 30-6-4 7-18 7-30 6z" fill="#D7BA6E"/>
+          <circle cx="62" cy="37" r="6" fill="#B98F3F"/>
+        </svg>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2>준비한 선물</h2></div>
+        <ul class="prizes" id="prizes"></ul>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2>응모 안내</h2></div>
+        <dl class="facts">
+          <dt>응모 기간</dt><dd id="fact-period"></dd>
+          <dt>당첨 안내</dt><dd><span id="fact-draw"></span><small>당첨되신 분께만 따로 연락드립니다.</small></dd>
+          <dt>대상</dt><dd>프리머스 법률사무소 의뢰인</dd>
+        </dl>
+      </div>
+
+      <details class="notes">
+        <summary>꼭 확인해 주세요
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="#8B95A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ul>
+          <li>프리머스 법률사무소에 사건이나 자문을 맡기신 의뢰인이 대상입니다. 법인·단체는 담당자 한 분이 응모하실 수 있습니다.</li>
+          <li>한 분이 한 번만 응모하실 수 있습니다. 여러 번 응모하셔도 한 번으로 처리합니다.</li>
+          <li>당첨자는 무작위 추첨으로 정하고, 당첨자 명단은 공개하지 않습니다.</li>
+          <li>경품의 제세공과금(22%)은 프리머스 법률사무소가 부담합니다. 당첨되신 분께는 세금 신고에 필요한 정보를 따로 여쭙니다.</li>
+          <li>연락처가 정확하지 않거나 당첨 안내 후 7일 안에 연락이 닿지 않으면 당첨이 취소될 수 있습니다.</li>
+          <li>경품은 사정에 따라 같은 금액대의 다른 상품으로 바뀔 수 있습니다.</li>
+        </ul>
+      </details>
+
+      <p class="sign">프리머스 법률사무소 · 변호사 조재광</p>
+    </section>
+
+    <!-- 성함 -->
+    <section class="view" id="view-name" aria-labelledby="name-title">
+      <h2 class="q" id="name-title">성함을 알려 주세요</h2>
+      <p class="q-sub">의뢰인 확인에만 사용합니다.</p>
+      <label class="field" id="field-name">
+        <span class="field-label">성함</span>
+        <input id="f-name" type="text" autocomplete="name" enterkeyhint="next" maxlength="20" placeholder="홍길동" aria-describedby="err-name">
+      </label>
+      <p class="err" id="err-name" role="alert"></p>
+    </section>
+
+    <!-- 휴대전화 -->
+    <section class="view" id="view-phone" aria-labelledby="phone-title">
+      <h2 class="q" id="phone-title">휴대전화 번호를 알려 주세요</h2>
+      <p class="q-sub">당첨되시면 이 번호로 연락드립니다.</p>
+      <label class="field" id="field-phone">
+        <span class="field-label">휴대전화 번호</span>
+        <input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="done" maxlength="13" placeholder="010-0000-0000" aria-describedby="err-phone">
+      </label>
+      <p class="err" id="err-phone" role="alert"></p>
+    </section>
+
+    <!-- 완료 -->
+    <section class="view" id="view-done" aria-labelledby="done-title">
+      <div class="done">
+        <svg class="done-mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42"/><path d="M26 43l11 11 21-23"/></svg>
+        <h2 id="done-title">응모가 완료되었습니다</h2>
+        <p id="done-text"></p>
+        <p class="thanks">5년 동안 믿고 맡겨 주셔서 감사합니다.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cta-bar">
+    <button type="button" class="btn" id="cta">응모하기</button>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- 동의 시트 -->
+  <div class="sheet-wrap" id="sheet-wrap">
+    <div class="sheet-dim" id="sheet-dim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <h2 id="sheet-title">응모 전에 동의가 필요합니다</h2>
+      <div class="agree-row">
+        <label class="agree">
+          <input type="checkbox" id="f-agree">
+          <span class="agree-box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.4l3 3 6-6.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="agree-text"><em>필수</em>개인정보 수집·이용 동의</span>
+        </label>
+        <button type="button" class="more" id="agree-more" aria-expanded="false" aria-controls="terms">내용 보기</button>
+      </div>
+      <dl class="terms" id="terms">
+        <dt>수집 항목</dt><dd>성함, 휴대전화 번호</dd>
+        <dt>이용 목적</dt><dd>응모 확인, 추첨, 당첨 안내, 경품 전달</dd>
+        <dt>보유 기간</dt><dd>당첨 안내 후 30일이 지나면 파기합니다. 세법에 따라 보관해야 하는 당첨자 정보는 정해진 기간 동안 보관합니다.</dd>
+        <dd class="wide">동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 응모하실 수 없습니다.</dd>
+      </dl>
+      <p class="err" id="err-sheet" role="alert"></p>
+      <button type="button" class="btn" id="submit" disabled>동의하고 응모하기</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* 행사 내용은 여기만 고치면 됩니다. */
+const EVENT = {
+  demo: false,           // true로 바꾸면 기간과 상관없이 눌러 볼 수 있고, 응모 내용을 보내지 않습니다.
+  endpoint: "https://docs.google.com/forms/d/e/1FAIpQLSeUVs3HujaO8-8NYYXAiCKC_JbxyjQZshexWBBB64xc-ZVS6w/formResponse", // 응모 내용을 받는 구글 폼
+  fields: { name: "entry.1899345834", phone: "entry.517158226", agree: "entry.1609582302" }, // 구글 폼의 질문 번호
+  start: "2027-01-11",   // 응모 시작일
+  end: "2027-01-24",     // 응모 마감일
+  draw: "2027-01-29",    // 당첨 안내일
+  prizes: [
+    { rank: "1등", name: "백화점 상품권 30만 원", count: 1 },
+    { rank: "2등", name: "백화점 상품권 20만 원", count: 3 },
+    { rank: "3등", name: "백화점 상품권 10만 원", count: 5 }
+  ]
+};
+
+const DONE_KEY = "primus-5th-entered";
+const TEST = location.hash === "#test"; // 주소 끝에 #test 를 붙이면 기간 전에도 시험 응모를 해 볼 수 있습니다(시트에 시험 표시).
+const $ = (id) => document.getElementById(id);
+const app = $("app"), cta = $("cta"), back = $("back");
+const nameInput = $("f-name"), phoneInput = $("f-phone"), agreeInput = $("f-agree");
+const sheetWrap = $("sheet-wrap"), sheet = $("sheet"), submitBtn = $("submit");
+const VIEWS = ["intro", "name", "phone", "done"];
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const state = { step: "intro", name: "", phone: "", agree: false, sheet: false, terms: false, entered: false };
+let sending = false;
+
+/* 날짜 */
+const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+function toDate(iso) { const p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function dayText(iso) { const d = toDate(iso); return (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + DAYS[d.getDay()] + ")"; }
+function periodState() {
+  if (EVENT.demo || TEST) return "open";
+  const now = new Date(), end = toDate(EVENT.end); end.setHours(23, 59, 59, 999);
+  if (now < toDate(EVENT.start)) return "before";
+  if (now > end) return "after";
+  return "open";
+}
+
+/* 입력값 확인 */
+function formatPhone(v) {
+  const d = v.replace(/\D/g, "").slice(0, 11);
+  if (d.length < 4) return d;
+  if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+  if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+  return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+}
+function nameError(v) {
+  const s = v.trim();
+  if (s.length < 2) return "성함을 두 글자 이상 입력해 주세요.";
+  if (!/^[가-힣a-zA-Z·\s]+$/.test(s)) return "성함은 한글이나 영문으로 입력해 주세요.";
+  return "";
+}
+function phoneError(v) {
+  const d = v.replace(/\D/g, "");
+  if (!/^01[016789]\d{7,8}$/.test(d)) return "휴대전화 번호를 끝까지 입력해 주세요. 예: 010-1234-5678";
+  return "";
+}
+
+/* 화면 그리기 */
+function renderStatic() {
+  const list = $("prizes");
+  list.textContent = "";
+  EVENT.prizes.forEach((p) => {
+    const li = document.createElement("li"); li.className = "prize";
+    const rank = document.createElement("span"); rank.className = "prize-rank"; rank.textContent = p.rank;
+    const name = document.createElement("span"); name.className = "prize-name"; name.textContent = p.name;
+    const count = document.createElement("span"); count.className = "prize-count"; count.textContent = p.count + "명";
+    li.append(rank, name, count); list.append(li);
+  });
+  $("fact-period").textContent = dayText(EVENT.start) + "부터 " + dayText(EVENT.end) + "까지";
+  $("fact-draw").textContent = dayText(EVENT.draw);
+  $("done-text").textContent = dayText(EVENT.draw) + "에 추첨하고, 당첨되신 분께 따로 연락드리겠습니다.";
+  if (TEST && !EVENT.demo) {
+    const n = document.createElement("p"); n.className = "demo";
+    n.textContent = "시험 화면 · 응모 내용에 시험 표시가 붙습니다";
+    $("view-intro").prepend(n);
+  }
+}
+
+function render(entering) {
+  app.dataset.step = state.step;
+  VIEWS.forEach((v) => {
+    const el = $("view-" + v), on = v === state.step;
+    el.classList.toggle("is-active", on);
+    el.classList.toggle("is-entering", on && !!entering);
+  });
+  if (document.activeElement !== nameInput && nameInput.value !== state.name) nameInput.value = state.name;
+  if (document.activeElement !== phoneInput && phoneInput.value !== state.phone) phoneInput.value = state.phone;
+  agreeInput.checked = state.agree;
+
+  let label = "응모하기", off = false;
+  if (state.step === "intro") {
+    const ps = periodState();
+    if (state.entered && !EVENT.demo && !TEST) { label = "응모를 마치셨습니다"; off = true; }
+    else if (ps === "before") { label = dayText(EVENT.start) + "부터 응모하실 수 있습니다"; off = true; }
+    else if (ps === "after") { label = "응모가 마감되었습니다"; off = true; }
+  } else if (state.step === "name") { label = "다음"; off = state.name.trim().length === 0; }
+  else if (state.step === "phone") { label = "다음"; off = state.phone.replace(/\D/g, "").length === 0; }
+  else if (state.step === "done") { label = "확인"; }
+  cta.textContent = label; cta.disabled = off;
+
+  sheetWrap.classList.toggle("is-open", state.sheet);
+  $("terms").classList.toggle("is-open", state.terms);
+  $("agree-more").setAttribute("aria-expanded", String(state.terms));
+  $("agree-more").textContent = state.terms ? "내용 접기" : "내용 보기";
+  submitBtn.disabled = !state.agree || sending;
+  submitBtn.textContent = sending ? "응모하는 중입니다" : "동의하고 응모하기";
+}
+
+function go(step) {
+  state.step = step;
+  render(true);
+  const view = $("view-" + step); view.scrollTop = 0;
+  if (step === "name") nameInput.focus();
+  if (step === "phone") phoneInput.focus();
+}
+
+function setError(which, msg) {
+  $("err-" + which).textContent = msg;
+  const field = $("field-" + which); if (field) field.classList.toggle("is-bad", !!msg);
+}
+
+/* 동의 시트 */
+function openSheet() { state.sheet = true; setError("sheet", ""); render(); phoneInput.blur(); sheet.focus(); }
+function closeSheet() { if (sending) return; state.sheet = false; render(); cta.focus(); }
+
+/* 응모 보내기 */
+function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
+async function send() {
+  if (EVENT.demo || !EVENT.endpoint) { await wait(600); return; }
+  const body = new URLSearchParams();
+  body.set(EVENT.fields.name, state.name.trim());
+  body.set(EVENT.fields.phone, formatPhone(state.phone));
+  body.set(EVENT.fields.agree, TEST ? "동의함(시험)" : "동의함");
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 15000);
+  try {
+    // 구글 폼은 다른 주소에서 온 요청에 답 내용을 보여 주지 않으므로, 전송이 끝났는지만 확인합니다.
+    await fetch(EVENT.endpoint, { method: "POST", mode: "no-cors", body, signal: stop.signal });
+  } finally { clearTimeout(timer); }
+}
+async function submit() {
+  if (!state.agree || sending) return;
+  sending = true; setError("sheet", ""); render();
+  try {
+    await send();
+    sending = false; state.sheet = false; state.entered = true;
+    if (!EVENT.demo && !TEST) { try { localStorage.setItem(DONE_KEY, "1"); } catch (e) {} }
+    go("done"); celebrate();
+  } catch (e) {
+    sending = false; render();
+    setError("sheet", "응모가 저장되지 않았습니다. 잠시 뒤에 다시 눌러 주세요.");
+  }
+}
+
+/* 버튼과 입력 */
+cta.addEventListener("click", () => {
+  if (state.step === "intro") { go("name"); return; }
+  if (state.step === "name") {
+    const msg = nameError(state.name); setError("name", msg);
+    if (msg) { nameInput.focus(); return; }
+    go("phone"); return;
+  }
+  if (state.step === "phone") {
+    const msg = phoneError(state.phone); setError("phone", msg);
+    if (msg) { phoneInput.focus(); return; }
+    openSheet(); return;
+  }
+  if (state.step === "done") {
+    if (EVENT.demo || TEST) { state.name = ""; state.phone = ""; state.agree = false; state.terms = false; state.entered = false; }
+    go("intro");
+  }
+});
+back.addEventListener("click", () => {
+  if (state.step === "phone") go("name"); else if (state.step === "name") go("intro");
+});
+nameInput.addEventListener("input", () => { state.name = nameInput.value; setError("name", ""); render(); });
+phoneInput.addEventListener("input", () => {
+  const f = formatPhone(phoneInput.value);
+  if (f !== phoneInput.value) phoneInput.value = f;
+  state.phone = f; setError("phone", ""); render();
+});
+[nameInput, phoneInput].forEach((el) => el.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); if (!cta.disabled) cta.click(); }
+}));
+agreeInput.addEventListener("change", () => { state.agree = agreeInput.checked; render(); });
+$("agree-more").addEventListener("click", () => { state.terms = !state.terms; render(); });
+submitBtn.addEventListener("click", submit);
+$("sheet-dim").addEventListener("click", closeSheet);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.sheet) closeSheet(); });
+
+/* 자판이 올라와도 아래 버튼이 가려지지 않게 */
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const fit = () => {
+    const kb = window.innerHeight - vv.height > 120;
+    app.style.height = kb ? vv.height + "px" : "";
+    if (kb) window.scrollTo(0, 0);
+  };
+  vv.addEventListener("resize", fit);
+}
+
+/* 완료 화면 꽃가루 */
+function celebrate() {
+  if (reduceMotion) return;
+  const c = $("confetti"), ctx = c.getContext("2d");
+  const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ["#12284D", "#CFA352", "#D7BA6E", "#AFC0DD", "#1E3C70"];
+  const bits = Array.from({ length: 90 }, () => ({
+    x: w / 2 + (Math.random() - .5) * 60, y: h * .34,
+    vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3,
+    s: 5 + Math.random() * 5, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+    c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  const t0 = performance.now();
+  (function frame(t) {
+    const life = (t - t0) / 2600;
+    ctx.clearRect(0, 0, w, h);
+    if (life >= 1) return;
+    ctx.globalAlpha = life > .7 ? (1 - life) / .3 : 1;
+    bits.forEach((b) => {
+      b.vy += .28; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+      ctx.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); ctx.restore();
+    });
+    requestAnimationFrame(frame);
+  })(t0);
+}
+
+/* 시작: 새 판이 올라와 화면이 다시 열려도 입력하던 내용을 되살립니다. */
+function start(saved) {
+  if (saved && typeof saved === "object") {
+    if (VIEWS.includes(saved.step)) state.step = saved.step;
+    if (typeof saved.name === "string") state.name = saved.name.slice(0, 20);
+    if (typeof saved.phone === "string") state.phone = formatPhone(saved.phone);
+    state.agree = saved.agree === true; state.sheet = saved.sheet === true;
+    state.terms = saved.terms === true; state.entered = saved.entered === true;
+  }
+  if (!EVENT.demo && !TEST) { try { if (localStorage.getItem(DONE_KEY)) state.entered = true; } catch (e) {} }
+  renderStatic();
+  render(false);
+}
+window.claude?.hot?.snapshot(() => ({ ...state }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
