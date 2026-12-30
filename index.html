@@ -364,7 +364,7 @@ const EVENT = {
   demo: false,           // true로 바꾸면 기간과 상관없이 눌러 볼 수 있고, 응모 내용을 보내지 않습니다.
   endpoint: "https://docs.google.com/forms/d/e/1FAIpQLSeUVs3HujaO8-8NYYXAiCKC_JbxyjQZshexWBBB64xc-ZVS6w/formResponse", // 응모 내용을 받는 구글 폼
   fields: { name: "entry.1899345834", phone: "entry.517158226", agree: "entry.1609582302" }, // 구글 폼의 질문 번호
-  start: "2027-01-11",   // 응모 시작일
+  start: "",             // 응모 시작일. 비워 두면 올린 날부터 바로 응모할 수 있습니다. 예: "2027-01-11"
   end: "2027-01-24",     // 응모 마감일
   draw: "2027-01-29",    // 당첨 안내일
   prizes: [
@@ -375,7 +375,7 @@ const EVENT = {
 };
 
 const DONE_KEY = "primus-5th-entered";
-const TEST = location.hash === "#test"; // 주소 끝에 #test 를 붙이면 기간 전에도 시험 응모를 해 볼 수 있습니다(시트에 시험 표시).
+const TEST = location.hash === "#test"; // 주소 끝에 #test 를 붙이면 기간과 상관없이 시험 응모를 해 볼 수 있습니다(시트에 시험 표시).
 const $ = (id) => document.getElementById(id);
 const app = $("app"), cta = $("cta"), back = $("back");
 const nameInput = $("f-name"), phoneInput = $("f-phone"), agreeInput = $("f-agree");
@@ -393,7 +393,7 @@ function dayText(iso) { const d = toDate(iso); return (d.getMonth() + 1) + "월 
 function periodState() {
   if (EVENT.demo || TEST) return "open";
   const now = new Date(), end = toDate(EVENT.end); end.setHours(23, 59, 59, 999);
-  if (now < toDate(EVENT.start)) return "before";
+  if (EVENT.start && now < toDate(EVENT.start)) return "before";
   if (now > end) return "after";
   return "open";
 }
@@ -429,7 +429,7 @@ function renderStatic() {
     const count = document.createElement("span"); count.className = "prize-count"; count.textContent = p.count + "명";
     li.append(rank, name, count); list.append(li);
   });
-  $("fact-period").textContent = dayText(EVENT.start) + "부터 " + dayText(EVENT.end) + "까지";
+  $("fact-period").textContent = (EVENT.start ? dayText(EVENT.start) + "부터 " : "") + dayText(EVENT.end) + "까지";
   $("fact-draw").textContent = dayText(EVENT.draw);
   $("done-text").textContent = dayText(EVENT.draw) + "에 추첨하고, 당첨되신 분께 따로 연락드리겠습니다.";
   if (TEST && !EVENT.demo) {
